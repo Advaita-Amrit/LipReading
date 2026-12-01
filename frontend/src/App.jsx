@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 
-const backendStages = [
-  'Detect face landmarks',
-  'Prepare mouth frames',
-  'Decode visible speech',
-  'Return transcript',
+const pipelineStages = [
+  { title: 'Video input', detail: 'Clip received', kind: 'video' },
+  { title: 'Frame sequence', detail: 'Video split over time', kind: 'frames' },
+  { title: 'Mouth landmarks', detail: 'Locate lip movement', kind: 'landmarks' },
+  { title: 'Align & crop', detail: 'Normalize mouth frames', kind: 'crops' },
+  { title: 'Visual encoder', detail: 'Convolution features', kind: 'encoder' },
+  { title: 'Feature vectors', detail: 'Represent each frame', kind: 'vectors' },
+  { title: 'Transformer decode', detail: 'Read context over time', kind: 'transformer' },
+  { title: 'Transcript', detail: 'Return recognized words', kind: 'transcript' },
 ]
 
 const creators = [
@@ -222,6 +226,7 @@ function App() {
   }
 
   const readyForRecord = Boolean(stream) && !recording && !clip
+  const activePipelineIndex = ({ uploading: 0, detecting: 2, preparing: 3, decoding: 4, complete: 7 })[progress.stage] ?? -1
 
   return (
     <main className="page-shell">
@@ -300,24 +305,31 @@ function App() {
           {(processing || transcript) && <section className="result-card" aria-live="polite">
             <div className="result-header"><div><div className="eyebrow result-eyebrow">MODEL OUTPUT</div><h2>{processing ? 'Listening with vision' : 'Your transcript'}</h2></div>{transcript && <button className="copy-button" onClick={copyTranscript}>{copied ? 'Copied' : 'Copy text'}</button>}</div>
             {processing ? <div className="backend-flow">
-              <div className={`flow-visual stage-${progress.stage}`} aria-hidden="true">
-                <div className="flow-orbit orbit-one" /><div className="flow-orbit orbit-two" />
-                <div className="flow-face"><span className="flow-corner flow-tl" /><span className="flow-corner flow-tr" /><span className="flow-corner flow-bl" /><span className="flow-corner flow-br" /><span className="flow-eye eye-one" /><span className="flow-eye eye-two" /><span className="flow-mouth"><i /><i /><i /><i /><i /></span></div>
-                <div className="flow-scan-line" />
-                <span className="flow-chip chip-left">VISUAL INPUT</span><span className="flow-chip chip-right">ENGLISH MODEL</span>
-                <span className="flow-live"><i /> LOCAL INFERENCE</span>
-              </div>
-              <div className="flow-message"><span className="flow-step-count">{progress.stage === 'uploading' ? 'CLIP UPLOAD' : `STEP ${progress.step} / 4`}</span><strong>{progress.message || 'Starting the visual pipeline'}</strong><span>This can take a little while on CPU.</span></div>
-              <ol className="flow-steps">
-                {backendStages.map((label, index) => {
-                  const step = index + 1
-                  const complete = progress.stage === 'complete' || (progress.step > step && progress.stage !== 'error')
-                  const active = progress.step === step && progress.stage !== 'complete' && progress.stage !== 'error'
-                  return <li className={`flow-step ${complete ? 'complete' : ''} ${active ? 'active' : ''}`} key={label}>
-                    <span className="flow-step-dot">{complete ? '✓' : step}</span><span className="flow-step-label">{label}</span>
+              <div className="pipeline-heading"><span className="pipeline-live"><i /> LIVE PIPELINE</span><span className="pipeline-phase">{progress.stage === 'decoding' ? 'VISUAL ENCODER + TRANSFORMER' : progress.stage.replace('_', ' ').toUpperCase()}</span></div>
+              <ol className="pipeline-grid" aria-label="Visual speech processing stages">
+                {pipelineStages.map((stage, index) => {
+                  const decodingGroup = progress.stage === 'decoding' && index >= 4 && index <= 6
+                  const active = index === activePipelineIndex || decodingGroup
+                  const complete = progress.stage === 'complete' || (activePipelineIndex > 0 && index < activePipelineIndex)
+                  const state = complete ? 'complete' : active ? 'active' : ''
+                  return <li className={`pipeline-card ${state}`} key={stage.kind}>
+                    <div className={`process-art art-${stage.kind}`} aria-hidden="true">
+                      {stage.kind === 'video' && <><span className="art-screen"><i className="art-head" /><i className="art-bust" /><i className="art-play" /></span><span className="art-caption-line" /></>}
+                      {stage.kind === 'frames' && <span className="film-stack"><i /><i /><i /><i /></span>}
+                      {stage.kind === 'landmarks' && <><span className="landmark-face" /><i className="landmark-dot d1" /><i className="landmark-dot d2" /><i className="landmark-dot d3" /><i className="landmark-dot d4" /><i className="landmark-dot d5" /></>}
+                      {stage.kind === 'crops' && <span className="crop-strip"><i /><i /><i /><i /></span>}
+                      {stage.kind === 'encoder' && <span className="encoder-stack"><i /><i /><i /><i /></span>}
+                      {stage.kind === 'vectors' && <span className="vector-bars">{Array.from({ length: 9 }, (_, bar) => <i key={bar} />)}</span>}
+                      {stage.kind === 'transformer' && <span className="transformer-network"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>}
+                      {stage.kind === 'transcript' && <span className="transcript-bubble"><i /><i /><i /></span>}
+                    </div>
+                    <span className="pipeline-card-title">{stage.title}</span>
+                    <span className="pipeline-card-detail">{stage.detail}</span>
+                    <span className="pipeline-state-mark">{complete ? '✓' : active ? '•••' : ''}</span>
                   </li>
                 })}
               </ol>
+              <div className="flow-message"><span className="flow-step-count">{progress.message || 'Starting the visual pipeline'}</span><span>This can take a little while on CPU.</span></div>
             </div> : <p className="transcript-text">{transcript || 'No speech was recognized in this clip.'}</p>}
           </section>}
         </div>
