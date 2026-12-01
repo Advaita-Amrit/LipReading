@@ -13,9 +13,23 @@ LipReading is a local English visual-speech app. Record a clip with your camera 
 
 The **Creators** tab shows the project guide above the four student profiles, with animated profile illustrations and gender labels.
 
-## Start the app
+## Clone and run on Windows
 
-Open PowerShell in the project folder—the folder containing `run_ui.ps1`—and run:
+Install Git and Python, open PowerShell, then clone the repository and create the Python environment:
+
+```powershell
+git clone https://github.com/Advaita-Amrit/LipReading.git
+cd LipReading
+python -m venv .venv
+\.venv\Scripts\python.exe -m pip install --upgrade pip
+\.venv\Scripts\python.exe -m pip install -r requirements.txt
+\.venv\Scripts\python.exe -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+\.venv\Scripts\python.exe -m pip install mediapipe
+```
+
+The model and detector files listed under [Required model assets](#required-model-assets) are large and are not included in Git. Obtain them separately and place them at those paths before starting the app.
+
+From the project folder, run:
 
 ```powershell
 .\run_ui.ps1
@@ -29,7 +43,7 @@ Node.js is not required to use the app. The Python server hosts the built React 
 
 1. Choose **Enable camera** to record a clip, or **Upload a video** to select an existing file.
 2. Preview the clip. Uploads may be MP4, WebM, MOV, MKV, or AVI and must be no larger than 100 MB.
-3. Choose **Transcribe clip** and follow the live processing steps.
+3. Choose **Transcribe clip** and watch the looping processing animation.
 4. Copy the transcript or record/select another clip.
 
 The capture records video only. Uploaded audio is not used. The app processes clips on this computer and removes each temporary upload after inference. For best results, use a short, well-lit clip with one face looking toward the camera.
@@ -44,7 +58,7 @@ The React source lives in `frontend/src`. The compiled UI is in `frontend/dist` 
 - `POST /api/transcribe` accepts a multipart field named `file` and returns `{"transcript":"..."}`.
 - `GET /api/progress/{job_id}` returns the current inference phase for a transcription.
 
-The progress display follows actual backend callbacks from `pipelines/pipeline.py`: locating face landmarks, preparing mouth frames, decoding visible speech, and returning the transcript. The UI polls the progress route while the transcription request is running.
+The processing illustration loops while transcription runs. The UI also polls the progress route; API clients can read the backend’s current phase there.
 
 ## Edit the React UI
 
