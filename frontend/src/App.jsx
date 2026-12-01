@@ -348,13 +348,24 @@ function App() {
           <h1 id="creators-title">Meet the <span>creators.</span></h1>
           <p className="intro-copy">The team behind LipReading and the work that brings visible speech to text.</p>
         </div>
-        <div className="creator-grid">
-          {creators.map((creator, index) => <article className="creator-card" key={creator.id}>
-            <div className={`avatar-placeholder avatar-${creator.gender}`} role="img" aria-label={`Animated ${creator.gender} avatar placeholder`}>
+        <div className="advisor-profile-row">
+          <article className="creator-card advisor-creator-card">
+            <div className="profile-avatar avatar-female" role="img" aria-label="Animated female profile illustration">
               <span className="avatar-orbit orbit-a" /><span className="avatar-orbit orbit-b" />
               <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
-              <span className="avatar-caption">AVATAR PLACEHOLDER</span>
-              <span className="creator-number">0{index + 1}</span>
+            </div>
+            <div className="creator-info">
+              <div className="creator-label-row"><span className="creator-role">PROJECT GUIDE</span><span className="gender-tag female">Female</span></div>
+              <h2>Dr. Kavitha H.</h2>
+              <p>Associate Professor, Department of ISE<br />SIT, Tumakuru</p>
+            </div>
+          </article>
+        </div>
+        <div className="creator-grid">
+          {creators.map((creator) => <article className="creator-card" key={creator.id}>
+            <div className={`profile-avatar avatar-${creator.gender}`} role="img" aria-label={`Animated ${creator.gender} profile illustration`}>
+              <span className="avatar-orbit orbit-a" /><span className="avatar-orbit orbit-b" />
+              <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
             </div>
             <div className="creator-info">
               <div className="creator-label-row"><span className="creator-role">PROJECT TEAM</span><span className={`gender-tag ${creator.gender}`}>{creator.gender}</span></div>
@@ -363,16 +374,6 @@ function App() {
             </div>
           </article>)}
         </div>
-        <article className="advisor-card">
-          <div className="advisor-mark" aria-hidden="true">✳</div>
-          <div><span className="creator-role">PROJECT GUIDE</span><h2>Dr. Kavitha H.</h2><p>Associate Professor, Department of ISE<br />SIT, Tumakuru</p></div>
-          <div className="advisor-avatar avatar-placeholder avatar-female" role="img" aria-label="Animated female avatar placeholder">
-            <span className="avatar-orbit orbit-a" /><span className="avatar-orbit orbit-b" />
-            <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
-            <span className="avatar-caption">FEMALE</span>
-          </div>
-        </article>
-        <p className="placeholder-note">Animated profile placeholders · no real photos · replace with team pictures when ready</p>
       </section>}
 
       <footer className="page-footer">

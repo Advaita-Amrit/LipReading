@@ -11,7 +11,7 @@
 
 LipReading is a local English visual-speech app. Record a clip with your camera or upload a video, then read the transcript returned by the English model.
 
-The **Creators** tab shows the project team and guide with animated abstract avatar placeholders. Replace those placeholders with real profile photos when they are available.
+The **Creators** tab shows the project guide above the four student profiles, with animated profile illustrations and gender labels.
 
 ## Start the app
 
