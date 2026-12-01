@@ -355,7 +355,7 @@ function App() {
               <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
             </div>
             <div className="creator-info">
-              <div className="creator-label-row"><span className="creator-role">PROJECT GUIDE</span><span className="gender-tag female">Female</span></div>
+              <div className="creator-label-row"><span className="creator-role">PROJECT GUIDE</span></div>
               <h2>Dr. Kavitha H.</h2>
               <p>Associate Professor, Department of ISE<br />SIT, Tumakuru</p>
             </div>
@@ -368,7 +368,7 @@ function App() {
               <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
             </div>
             <div className="creator-info">
-              <div className="creator-label-row"><span className="creator-role">PROJECT TEAM</span><span className={`gender-tag ${creator.gender}`}>{creator.gender}</span></div>
+              <div className="creator-label-row"><span className="creator-role">MEMBER</span></div>
               <h2>{creator.name}</h2>
               <p>{creator.id}</p>
             </div>

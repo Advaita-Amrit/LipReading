@@ -46,8 +46,6 @@ h1{font-family:Manrope,sans-serif;font-size:clamp(39px,5vw,58px);line-height:1.0
 @keyframes avatar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes avatar-orbit{to{rotate:360deg}}
 .creator-label-row{display:flex;align-items:center;justify-content:space-between}
-.gender-tag{border:1px solid rgba(140,190,227,.25);border-radius:99px;padding:3px 7px;color:#b4d6ef;font:7px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
-.gender-tag.female{border-color:rgba(224,160,208,.3);color:#e7b8d9}
 .creator-info{padding:14px 15px 16px}
 .creator-role{display:block;color:#a8bc75;font:8px 'DM Mono',monospace;letter-spacing:.14em}
 .creator-info h2{margin:7px 0 3px;color:#f0f2f6;font:600 16px Manrope,'Segoe UI',sans-serif;letter-spacing:-.4px}
