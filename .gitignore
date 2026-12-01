@@ -1,0 +1,13 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+.venv/
+frontend/node_modules/
+benchmarks/LRS3/models/LRS3_V_WER19.1/
+benchmarks/LRS3/language_models/lm_en_subword/
+pipelines/detectors/mediapipe/*.tflite
+*.py[cod]
+*$py.class
+.idea/
+*.pyc
+*.tar
+.DS_Store
