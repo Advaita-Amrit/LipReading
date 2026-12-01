@@ -1,6 +1,13 @@
 # LipReading
 
-**By: Advaita Amrit (1SI23IS002)**
+**By:**
+
+- Advaita Amrit (1SI23IS002)
+- Piyush Kumar (1SI23IS061)
+- S D Purvi Raj (1SI23IS083)
+- Sharath S Kirasur (1SI23IS097)
+
+**Under the guidance of Dr. Kavitha H., Associate Professor, Department of ISE, SIT, Tumakuru.**
 
 LipReading is a local English visual-speech app. Record a clip with your camera or upload a video, then read the transcript returned by the English model.
 

@@ -330,7 +330,14 @@ function App() {
         </aside>
       </section>
 
-      <footer className="page-footer"><span>LipReading <span className="footer-dot">·</span> English visual speech</span><span>By Advaita Amrit (1SI23IS002)</span></footer>
+      <footer className="page-footer">
+        <span>LipReading <span className="footer-dot">·</span> English visual speech</span>
+        <span className="footer-credits">
+          <span>Advaita Amrit (1SI23IS002) · Piyush Kumar (1SI23IS061)</span>
+          <span>S D Purvi Raj (1SI23IS083) · Sharath S Kirasur (1SI23IS097)</span>
+          <span>Under the guidance of Dr. Kavitha H., Associate Professor, Department of ISE, SIT, Tumakuru</span>
+        </span>
+      </footer>
     </main>
   )
 }
