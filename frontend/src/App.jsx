@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 
 const pipelineStages = [
-  { title: 'Video input', detail: 'Clip received', kind: 'video' },
-  { title: 'Frame sequence', detail: 'Video split over time', kind: 'frames' },
-  { title: 'Mouth landmarks', detail: 'Locate lip movement', kind: 'landmarks' },
-  { title: 'Align & crop', detail: 'Normalize mouth frames', kind: 'crops' },
-  { title: 'Visual encoder', detail: 'Convolution features', kind: 'encoder' },
-  { title: 'Feature vectors', detail: 'Represent each frame', kind: 'vectors' },
-  { title: 'Transformer decode', detail: 'Read context over time', kind: 'transformer' },
-  { title: 'Transcript', detail: 'Return recognized words', kind: 'transcript' },
+  'video',
+  'frames',
+  'landmarks',
+  'crops',
+  'encoder',
+  'vectors',
+  'transformer',
+  'transcript',
 ]
 
 const creators = [
@@ -251,7 +251,7 @@ function App() {
   }
 
   const readyForRecord = Boolean(stream) && !recording && !clip
-  const activePipelineStage = pipelineStages[animationStage]
+  const activePipelineStage = pipelineStages[animationStage] || 'video'
 
   return (
     <main className="page-shell">
@@ -328,26 +328,20 @@ function App() {
           {error && <div className="alert" role="alert"><span className="alert-icon">!</span><span>{error}</span></div>}
 
           {(processing || transcript) && <section className="result-card" aria-live="polite">
-            <div className="result-header"><div><div className="eyebrow result-eyebrow">MODEL OUTPUT</div><h2>{processing ? 'Listening with vision' : 'Your transcript'}</h2></div>{transcript && <button className="copy-button" onClick={copyTranscript}>{copied ? 'Copied' : 'Copy text'}</button>}</div>
+            <div className="result-header"><div><div className="eyebrow result-eyebrow">MODEL OUTPUT</div><h2>{processing ? <>Transcribing<span className="transcribing-dots"><i /><i /><i /></span></> : 'Your transcript'}</h2></div>{transcript && <button className="copy-button" onClick={copyTranscript}>{copied ? 'Copied' : 'Copy text'}</button>}</div>
             {processing ? <div className="backend-flow">
-              <div className="pipeline-heading"><span className="pipeline-live"><i /> LIVE PIPELINE</span><span className="pipeline-phase">{progress.stage === 'decoding' ? 'VISUAL ENCODER + TRANSFORMER' : progress.stage.replace('_', ' ').toUpperCase()}</span></div>
-              <div className={`morph-stage morph-${activePipelineStage.kind}`} key={activePipelineStage.kind} aria-live="polite">
-                <div className={`process-art art-${activePipelineStage.kind}`} aria-hidden="true">
-                  {activePipelineStage.kind === 'video' && <><span className="art-screen"><i className="art-head" /><i className="art-bust" /><i className="art-play" /></span><span className="art-caption-line" /></>}
-                  {activePipelineStage.kind === 'frames' && <span className="film-stack"><i /><i /><i /><i /></span>}
-                  {activePipelineStage.kind === 'landmarks' && <><span className="landmark-face" /><i className="landmark-dot d1" /><i className="landmark-dot d2" /><i className="landmark-dot d3" /><i className="landmark-dot d4" /><i className="landmark-dot d5" /></>}
-                  {activePipelineStage.kind === 'crops' && <span className="crop-strip"><i /><i /><i /><i /></span>}
-                  {activePipelineStage.kind === 'encoder' && <span className="encoder-stack"><i /><i /><i /><i /></span>}
-                  {activePipelineStage.kind === 'vectors' && <span className="vector-bars">{Array.from({ length: 9 }, (_, bar) => <i key={bar} />)}</span>}
-                  {activePipelineStage.kind === 'transformer' && <span className="transformer-network"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>}
-                  {activePipelineStage.kind === 'transcript' && <span className="transcript-bubble"><i /><i /><i /></span>}
+              <div className={`morph-stage morph-${activePipelineStage}`} aria-label="Transcribing clip">
+                <div className="morph-scene" aria-hidden="true">
+                  <div className="scene-video"><span className="scene-face"><i className="scene-head" /><i className="scene-shoulders" /><i className="scene-mouth-target" /></span><i className="scene-video-play" /></div>
+                  <div className="scene-frames"><i /><i /><i /><i /><i /></div>
+                  <div className="scene-lips"><i className="lip-upper" /><i className="lip-lower" /><span className="lip-points"><i /><i /><i /><i /><i /><i /></span><i className="lip-scan" /></div>
+                  <div className="scene-conv"><i /><i /><i /><i /><i /></div>
+                  <div className="scene-packets"><i>0.18</i><i>-0.42</i><i>0.73</i></div>
+                  <div className="scene-vectors"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                  <div className="scene-network"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                  <div className="scene-result"><i /><i /><i /></div>
                 </div>
-                <div className="morph-copy"><strong>{activePipelineStage.title}</strong><span>{activePipelineStage.detail}</span></div>
               </div>
-              <ol className="pipeline-progress" aria-label="Processing sequence">
-                {pipelineStages.map((stage, index) => <li className={index === animationStage ? 'active' : index < animationStage ? 'complete' : ''} key={stage.kind} aria-label={stage.title} />)}
-              </ol>
-              <div className="flow-message"><span className="flow-step-count">{progress.message || 'Starting the visual pipeline'}</span><span>This can take a little while on CPU.</span></div>
             </div> : <p className="transcript-text">{transcript || 'No speech was recognized in this clip.'}</p>}
           </section>}
         </div>
