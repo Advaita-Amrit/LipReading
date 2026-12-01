@@ -8,10 +8,10 @@ const backendStages = [
 ]
 
 const creators = [
-  { name: 'Advaita Amrit', id: '1SI23IS002', photo: 'https://randomuser.me/api/portraits/men/32.jpg', gender: 'male' },
-  { name: 'Piyush Kumar', id: '1SI23IS061', photo: 'https://randomuser.me/api/portraits/men/45.jpg', gender: 'male' },
-  { name: 'S D Purvi Raj', id: '1SI23IS083', photo: 'https://randomuser.me/api/portraits/women/44.jpg', gender: 'female' },
-  { name: 'Sharath S Kirasur', id: '1SI23IS097', photo: 'https://randomuser.me/api/portraits/men/75.jpg', gender: 'male' },
+  { name: 'Advaita Amrit', id: '1SI23IS002', gender: 'male' },
+  { name: 'Piyush Kumar', id: '1SI23IS061', gender: 'male' },
+  { name: 'S D Purvi Raj', id: '1SI23IS083', gender: 'female' },
+  { name: 'Sharath S Kirasur', id: '1SI23IS097', gender: 'male' },
 ]
 
 function formatTime(seconds) {
@@ -350,13 +350,14 @@ function App() {
         </div>
         <div className="creator-grid">
           {creators.map((creator, index) => <article className="creator-card" key={creator.id}>
-            <div className={`creator-photo-wrap creator-photo-${creator.gender}`}>
-              <img className="creator-photo" src={creator.photo} alt={`Temporary portrait placeholder for ${creator.name}`} loading="lazy" />
-              <span className="photo-placeholder-label">PHOTO PLACEHOLDER</span>
+            <div className={`avatar-placeholder avatar-${creator.gender}`} role="img" aria-label={`Animated ${creator.gender} avatar placeholder`}>
+              <span className="avatar-orbit orbit-a" /><span className="avatar-orbit orbit-b" />
+              <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
+              <span className="avatar-caption">AVATAR PLACEHOLDER</span>
               <span className="creator-number">0{index + 1}</span>
             </div>
             <div className="creator-info">
-              <span className="creator-role">PROJECT TEAM</span>
+              <div className="creator-label-row"><span className="creator-role">PROJECT TEAM</span><span className={`gender-tag ${creator.gender}`}>{creator.gender}</span></div>
               <h2>{creator.name}</h2>
               <p>{creator.id}</p>
             </div>
@@ -365,12 +366,13 @@ function App() {
         <article className="advisor-card">
           <div className="advisor-mark" aria-hidden="true">✳</div>
           <div><span className="creator-role">PROJECT GUIDE</span><h2>Dr. Kavitha H.</h2><p>Associate Professor, Department of ISE<br />SIT, Tumakuru</p></div>
-          <div className="advisor-photo-wrap">
-            <img className="advisor-photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Temporary portrait placeholder for Dr. Kavitha H." loading="lazy" />
-            <span className="photo-placeholder-label">PHOTO PLACEHOLDER</span>
+          <div className="advisor-avatar avatar-placeholder avatar-female" role="img" aria-label="Animated female avatar placeholder">
+            <span className="avatar-orbit orbit-a" /><span className="avatar-orbit orbit-b" />
+            <span className="avatar-silhouette"><i className="avatar-head" /><i className="avatar-shoulders" /></span>
+            <span className="avatar-caption">FEMALE</span>
           </div>
         </article>
-        <p className="placeholder-note">These portraits are temporary placeholders and will be replaced with the team’s photos.</p>
+        <p className="placeholder-note">Animated profile placeholders · no real photos · replace with team pictures when ready</p>
       </section>}
 
       <footer className="page-footer">

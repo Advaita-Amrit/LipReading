@@ -11,6 +11,8 @@
 
 LipReading is a local English visual-speech app. Record a clip with your camera or upload a video, then read the transcript returned by the English model.
 
+The **Creators** tab shows the project team and guide with animated abstract avatar placeholders. Replace those placeholders with real profile photos when they are available.
+
 ## Start the app
 
 Open PowerShell in the project folder—the folder containing `run_ui.ps1`—and run:
