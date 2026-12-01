@@ -7,6 +7,13 @@ const backendStages = [
   'Return transcript',
 ]
 
+const creators = [
+  { name: 'Advaita Amrit', id: '1SI23IS002', photo: 'https://randomuser.me/api/portraits/men/32.jpg', gender: 'male' },
+  { name: 'Piyush Kumar', id: '1SI23IS061', photo: 'https://randomuser.me/api/portraits/men/45.jpg', gender: 'male' },
+  { name: 'S D Purvi Raj', id: '1SI23IS083', photo: 'https://randomuser.me/api/portraits/women/44.jpg', gender: 'female' },
+  { name: 'Sharath S Kirasur', id: '1SI23IS097', photo: 'https://randomuser.me/api/portraits/men/75.jpg', gender: 'male' },
+]
+
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60).toString().padStart(2, '0')
   const remainder = (seconds % 60).toString().padStart(2, '0')
@@ -14,6 +21,7 @@ function formatTime(seconds) {
 }
 
 function App() {
+  const [activeTab, setActiveTab] = useState('transcribe')
   const [stream, setStream] = useState(null)
   const [recording, setRecording] = useState(false)
   const [seconds, setSeconds] = useState(0)
@@ -222,9 +230,14 @@ function App() {
           <span className="brand-mark" aria-hidden="true"><span /><span /><span /><span /></span>
           <span>LipReading</span>
         </a>
+        <nav className="main-tabs" aria-label="Main navigation" role="tablist">
+          <button className={`main-tab ${activeTab === 'transcribe' ? 'active' : ''}`} role="tab" aria-selected={activeTab === 'transcribe'} onClick={() => setActiveTab('transcribe')}>Transcribe</button>
+          <button className={`main-tab ${activeTab === 'creators' ? 'active' : ''}`} role="tab" aria-selected={activeTab === 'creators'} onClick={() => setActiveTab('creators')}>Creators</button>
+        </nav>
         <div className="topbar-meta"><span className={`status-dot ${apiReady ? '' : 'waiting'}`} /> {apiReady ? 'MODEL READY' : 'STARTING MODEL'} <span className="meta-divider">/</span> English only</div>
       </header>
 
+      {activeTab === 'transcribe' ? <>
       <section className="intro" id="top">
         <div className="eyebrow"><span className="eyebrow-line" /> SPEECH, MADE VISIBLE</div>
         <h1>Turn a face into <span>words.</span></h1>
@@ -329,14 +342,40 @@ function App() {
           </div>
         </aside>
       </section>
+      </> : <section className="creators-page" aria-labelledby="creators-title">
+        <div className="intro creators-intro">
+          <div className="eyebrow"><span className="eyebrow-line" /> THE PEOPLE BEHIND THE PROJECT</div>
+          <h1 id="creators-title">Meet the <span>creators.</span></h1>
+          <p className="intro-copy">The team behind LipReading and the work that brings visible speech to text.</p>
+        </div>
+        <div className="creator-grid">
+          {creators.map((creator, index) => <article className="creator-card" key={creator.id}>
+            <div className={`creator-photo-wrap creator-photo-${creator.gender}`}>
+              <img className="creator-photo" src={creator.photo} alt={`Temporary portrait placeholder for ${creator.name}`} loading="lazy" />
+              <span className="photo-placeholder-label">PHOTO PLACEHOLDER</span>
+              <span className="creator-number">0{index + 1}</span>
+            </div>
+            <div className="creator-info">
+              <span className="creator-role">PROJECT TEAM</span>
+              <h2>{creator.name}</h2>
+              <p>{creator.id}</p>
+            </div>
+          </article>)}
+        </div>
+        <article className="advisor-card">
+          <div className="advisor-mark" aria-hidden="true">✳</div>
+          <div><span className="creator-role">PROJECT GUIDE</span><h2>Dr. Kavitha H.</h2><p>Associate Professor, Department of ISE<br />SIT, Tumakuru</p></div>
+          <div className="advisor-photo-wrap">
+            <img className="advisor-photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Temporary portrait placeholder for Dr. Kavitha H." loading="lazy" />
+            <span className="photo-placeholder-label">PHOTO PLACEHOLDER</span>
+          </div>
+        </article>
+        <p className="placeholder-note">These portraits are temporary placeholders and will be replaced with the team’s photos.</p>
+      </section>}
 
       <footer className="page-footer">
         <span>LipReading <span className="footer-dot">·</span> English visual speech</span>
-        <span className="footer-credits">
-          <span>Advaita Amrit (1SI23IS002) · Piyush Kumar (1SI23IS061)</span>
-          <span>S D Purvi Raj (1SI23IS083) · Sharath S Kirasur (1SI23IS097)</span>
-          <span>Under the guidance of Dr. Kavitha H., Associate Professor, Department of ISE, SIT, Tumakuru</span>
-        </span>
+        <span>Team and guide credits in the Creators tab</span>
       </footer>
     </main>
   )
