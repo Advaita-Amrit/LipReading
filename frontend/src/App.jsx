@@ -81,27 +81,14 @@ function App() {
 
   useEffect(() => {
     if (!processing) return undefined
-    const stagesByPhase = {
-      uploading: [0],
-      detecting: [1, 2],
-      preparing: [3],
-      decoding: [4, 5, 6],
-      complete: [7],
-    }
-    const sequence = stagesByPhase[progress.stage] || [0]
     let position = 0
-    setAnimationStage(sequence[position])
-    if (sequence.length === 1) return undefined
+    setAnimationStage(position)
     const timer = window.setInterval(() => {
-      if (position >= sequence.length - 1) {
-        window.clearInterval(timer)
-        return
-      }
-      position += 1
-      setAnimationStage(sequence[position])
-    }, 1100)
+      position = (position + 1) % pipelineStages.length
+      setAnimationStage(position)
+    }, 1850)
     return () => window.clearInterval(timer)
-  }, [processing, progress.stage])
+  }, [processing])
 
   async function enableCamera() {
     setError('')
