@@ -389,7 +389,6 @@ function App() {
 
       <footer className="page-footer">
         <span>LipReading <span className="footer-dot">·</span> English visual speech</span>
-        <span>Team and guide credits in the Creators tab</span>
       </footer>
     </main>
   )
